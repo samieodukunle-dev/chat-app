@@ -1,0 +1,179 @@
+:root{
+  --bg:#f5f6f8;
+  --panel:#ffffff;
+  --purple1:#8a2be2;
+  --purple2:#d63cf8;
+  --muted:#8b8f97;
+  --shadow: 0 12px 30px rgba(18,18,18,0.08);
+  --radius:18px;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:48px;
+}
+
+/* overall panel */
+.panel{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:40px;
+  align-items:center;
+  background:transparent;
+}
+
+/* left illustration area */
+.illustration{
+  position:relative;
+  height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* purple gradient background shape */
+.gradient-shape{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:60%;
+  background:linear-gradient(135deg,var(--purple1),var(--purple2));
+  border-bottom-left-radius:280px;
+  border-top-left-radius:16px;
+  box-shadow: none;
+  transform:translateX(-10%);
+  z-index:1;
+  filter:drop-shadow(0 12px 30px rgba(138,43,226,0.12));
+}
+
+/* phone mockup */
+.phone{
+  width:220px;
+  background:linear-gradient(180deg,#fff,#fbfbfd);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  padding:12px;
+  z-index:2;
+  border:8px solid rgba(255,255,255,0.6);
+  position:relative;
+}
+
+/* header inside phone */
+.phone-header{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:6px 6px 12px 6px;
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(180deg,#4e17b9,#8a2be2);
+  box-shadow:0 4px 10px rgba(138,43,226,0.25);
+}
+.walker .name{font-weight:700;font-size:13px;color:#fff}
+.walker .status{font-size:11px;color:rgba(255,255,255,0.85);opacity:0.9}
+
+/* inside chat area */
+.chat{
+  background:transparent;
+  padding:6px;
+}
+
+/* chat bubbles */
+.bubble{
+  max-width:78%;
+  margin:8px 6px;
+  padding:10px 12px;
+  border-radius:14px;
+  font-size:12px;
+  line-height:1.3;
+  box-shadow:0 6px 16px rgba(18,18,18,0.06);
+}
+.bubble.left{
+  background:rgba(255,255,255,0.85);
+  color:#222;
+  align-self:flex-start;
+}
+.bubble.right{
+  background:linear-gradient(90deg,#6b2be2,#ae3cf8);
+  color:#fff;
+  align-self:flex-end;
+  margin-left:auto;
+}
+.bubble.small{font-size:11px;padding:8px;border-radius:10px;opacity:0.95}
+
+/* image thumbnails row */
+.images-row{display:flex;gap:6px;padding:6px}
+.thumb{width:44px;height:32px;background:#f3e7ff;border-radius:8px;box-shadow:inset 0 2px 6px rgba(0,0,0,0.03)}
+
+/* booking options */
+.booking{display:flex;flex-direction:column;gap:8px;padding:8px 2px}
+.option{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(90deg,#fff,#fbf6ff);
+  border:none;
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 8px 18px rgba(138,43,226,0.06);
+  cursor:pointer;
+  font-size:13px;
+}
+.option .price{
+  background:linear-gradient(90deg,#7b2be2,#b13cf8);
+  color:#fff;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:12px;
+}
+
+/* input row */
+.input-row{padding:8px 4px}
+.input-row input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.06);
+  font-size:13px;
+  outline:none;
+}
+
+/* content (right side) */
+.content{
+  background:var(--panel);
+  padding:48px 48px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+}
+.content h1{font-size:28px;margin:4px 0 12px;color:#1f1f2b}
+.content .lead{color:var(--muted);line-height:1.6}
+
+/* attribution small */
+.attribution{font-size:11px;margin-top:20px;color:var(--muted)}
+.attribution a{color:var(--purple1);text-decoration:none}
+
+/* responsiveness */
+@media (max-width:900px){
+  .panel{grid-template-columns:1fr;gap:20px}
+  .illustration{height:auto;padding:32px 0}
+  .gradient-shape{display:none}
+  .content{padding:32px}
+  .phone{margin:0 auto}
+}
+@media (max-width:420px){
+  body{padding:20px}
+  .content h1{font-size:22px}
+  .phone{width:260px}
+}
